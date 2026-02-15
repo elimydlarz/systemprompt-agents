@@ -1,0 +1,16 @@
+[Unit]
+Description=Persistent Claude Code Team Supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dev
+WorkingDirectory=/workspace/claude-code-cli-web
+EnvironmentFile=/workspace/claude-code-cli-web/team/.env
+ExecStart=/usr/bin/env node /workspace/claude-code-cli-web/team/supervisor.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
